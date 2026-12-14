@@ -45,7 +45,7 @@ public class PlayerHandler implements Runnable {
       System.out.println("Blad klienta: " + e.getMessage());
     } finally {
       opponent.send("OPPONENT_LEFT");
-      System.out.println("Gracz " + color + "sie rozlaczyl");
+      System.out.println("Gracz " + color + " sie rozlaczyl");
       try {
         socket.close();
       } catch (IOException e) {
