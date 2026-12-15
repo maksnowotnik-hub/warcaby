@@ -31,6 +31,12 @@ public class Server {
         whitehandler.setOpponent(blackhandler);
         blackhandler.setOpponent(whitehandler);
 
+        whitehandler.send(Protocol.BOARD + " " + Protocol.encodeBoard(game.getBoard()));
+        blackhandler.send(Protocol.BOARD + " " + Protocol.encodeBoard(game.getBoard()));
+
+        whitehandler.send(Protocol.YOUR_TURN);
+        blackhandler.send(Protocol.OPPONENT_TURN);
+
         new Thread(blackhandler).start();
         new Thread(whitehandler).start();
       }

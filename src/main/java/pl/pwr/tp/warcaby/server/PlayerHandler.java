@@ -33,12 +33,24 @@ public class PlayerHandler implements Runnable {
     this.opponent = opponent;
   }
 
+  public Color getColor() {
+    return color;
+  }
+
+  public PlayerHandler getOpponent() {
+    return opponent;
+  }
+
   @Override
   public void run() {
     try {
       String command = in.readLine();
       while (command != null) {
-        opponent.send(command);
+        try {
+          CommandParser.parse(command).execute(game, this);
+        } catch (IllegalArgumentException e) {
+          send(Protocol.INVALID + " " + e.getMessage());
+        }
         command = in.readLine();
       }
     } catch (IOException e) {
