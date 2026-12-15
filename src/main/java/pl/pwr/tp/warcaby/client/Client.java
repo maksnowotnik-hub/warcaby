@@ -15,7 +15,8 @@ public class Client {
       BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
       PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-      ServerListener serverListener = new ServerListener(in);
+      BoardView view = new ConsoleBoardView();
+      ServerListener serverListener = new ServerListener(in, view);
       new Thread(serverListener).start();
 
       while (scanner.hasNextLine()) {

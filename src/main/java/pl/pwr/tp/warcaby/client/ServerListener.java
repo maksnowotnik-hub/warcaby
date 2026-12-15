@@ -3,12 +3,16 @@ package pl.pwr.tp.warcaby.client;
 import java.io.BufferedReader;
 import java.io.IOException;
 
+import pl.pwr.tp.warcaby.server.Protocol;
+
 public class ServerListener implements Runnable {
 
   private BufferedReader in;
+  private BoardView boardView;
 
-  public ServerListener(BufferedReader in) {
+  public ServerListener(BufferedReader in, BoardView boardView) {
     this.in = in;
+    this.boardView = boardView;
   }
 
   @Override
@@ -19,12 +23,16 @@ public class ServerListener implements Runnable {
         if (line == null) {
           break;
         }
-        System.out.println(line);
+        if (line.startsWith(Protocol.BOARD)) {
+          boardView.showBoard(line.substring(Protocol.BOARD.length() + 1));
+        } else {
+          boardView.showMessage(line);
+        }
       }
     } catch (IOException e) {
       // socket zamkniety(komunikat mamy w finally)
     } finally {
-      System.out.println("Rozlaczono z serwerem");
+      boardView.showMessage("Rozlaczono z serwerem");
     }
   }
 }
