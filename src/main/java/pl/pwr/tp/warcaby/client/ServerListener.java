@@ -22,7 +22,7 @@ public class ServerListener implements Runnable {
         System.out.println(line);
       }
     } catch (IOException e) {
-      //socket zamkniety(komunikat mamy w finally)
+      // socket zamkniety(komunikat mamy w finally)
     } finally {
       System.out.println("Rozlaczono z serwerem");
     }
