@@ -20,13 +20,13 @@ public class Server {
         Socket white = server.accept();
         System.out.println("Podlaczono nowego gracza z IP: " + white.getInetAddress());
         PlayerHandler whitehandler = new PlayerHandler(white, Color.WHITE, game);
-        whitehandler.send("WELCOME WHITE");
-        whitehandler.send("WAITING");
+        whitehandler.send(Protocol.WELCOME + " " + Color.WHITE);
+        whitehandler.send(Protocol.WAITING);
 
         Socket black = server.accept();
         System.out.println("Podlaczono nowego gracza z IP: " + black.getInetAddress());
         PlayerHandler blackhandler = new PlayerHandler(black, Color.BLACK, game);
-        blackhandler.send("WELCOME BLACK");
+        blackhandler.send(Protocol.WELCOME + " " + Color.BLACK);
 
         whitehandler.setOpponent(blackhandler);
         blackhandler.setOpponent(whitehandler);
