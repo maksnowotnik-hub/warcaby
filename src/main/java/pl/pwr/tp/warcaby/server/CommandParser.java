@@ -12,7 +12,7 @@ public class CommandParser {
     if (commands[0].equals(Protocol.MOVE) && commands.length == 2) {
       return new MoveCommand(Move.parse(commands[1]));
     } else {
-      throw new IllegalArgumentException("Nie poprawna komenda, powinno byc np. MOVE A3-B4");
+      throw new IllegalArgumentException("Nie poprawna komenda, powinno byc np. A3-B4");
     }
   }
 }

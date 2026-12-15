@@ -14,6 +14,7 @@ public class Client {
         Scanner scanner = new Scanner(System.in)) {
       BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
       PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+      ServerConnection serverConnection = new ServerConnection(out);
 
       BoardView view = new ConsoleBoardView();
       ServerListener serverListener = new ServerListener(in, view);
@@ -24,7 +25,7 @@ public class Client {
         if (line.equalsIgnoreCase("quit")) {
           break;
         }
-        out.println(line);
+        serverConnection.sendMove(line);
       }
 
     } catch (IOException e) {
